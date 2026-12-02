@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zapateria martinez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">zapateria martinez</a>
+      <nav>
+        <a href="index.html" class="active">Inicio</a>
+        <a href="coleccion.html">Zapatos</a>
+        <a href="admin.html">Nuevo</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <button class="bag-btn" id="bagBtn" type="button">Bolsa (<span id="bagCount">0</span>)</button>
+    </div>
+    <div class="shoe-bar-wrap" aria-label="Opciones de zapatos y buscador">
+      <div class="shoe-bar" id="shoeBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Edición Otoño — Invierno</span>
+        <h1>Siluetas puras, <em>hechas para perdurar.</em></h1>
+        <p>
+          Calzado artesanal de líneas limpias, piel curtida al vegetal y suela cosida. Diseñado para acompañar cada paso con serenidad.
+        </p>
+        <a href="coleccion.html" class="btn-primary">Ir al catálogo completo</a>
+      </div>
+
+      <div class="hero-visual" aria-label="Ilustración minimalista de zapato de piel">
+        <svg viewBox="0 0 420 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="210" cy="255" rx="145" ry="12" fill="#E3DFD7"/>
+          <path d="M68 232C68 242 82 248 112 248H332C348 248 358 241 358 231C358 224 350 220 338 220H92C76 220 68 225 68 232Z" fill="#171614"/>
+          <path d="M84 220C84 185 102 152 132 135L176 112C196 102 214 114 224 134L252 182C264 195 295 202 332 206C348 208 356 214 356 221H84V220Z" fill="#8C6239"/>
+          <path d="M174 114L214 176" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round"/>
+          <path d="M192 126L208 119M202 142L218 135M212 158L228 151" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section-block" id="destacados">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Selección principal</span>
+          <h2>Zapatos más destacados</h2>
+        </div>
+        <a href="coleccion.html" class="btn-outline">Explorar todas las opciones</a>
+      </div>
+      <div class="grid" id="featuredGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>zapateria martinez</strong></div>
+      <div><a href="contacto.html">Boutique y contacto →</a></div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

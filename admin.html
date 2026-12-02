@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestionar Calzado y Clases — zapateria martinez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">zapateria martinez</a>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="coleccion.html">Zapatos</a>
+        <a href="admin.html" class="active">Nuevo</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <button class="bag-btn" id="bagBtn" type="button">Bolsa (<span id="bagCount">0</span>)</button>
+    </div>
+    <div class="shoe-bar-wrap" aria-label="Opciones de zapatos y buscador">
+      <div class="shoe-bar" id="shoeBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <span class="eyebrow">Administración de catálogo</span>
+      <h1>Implementar zapatos y clases</h1>
+      <p>
+        Agrega nuevas clases de calzado o registra modelos con su tipo, costo, stock por talla, 3 imágenes y descripción. Los cambios se guardan en este navegador.
+      </p>
+    </section>
+
+    <section class="admin-grid">
+      <form class="admin-panel" id="shoeForm">
+        <h2>Nuevo zapato</h2>
+
+        <div class="field">
+          <label for="shoeName">Nombre del modelo</label>
+          <input id="shoeName" type="text" required placeholder="Ej. Loafer Brisa" />
+        </div>
+
+        <div class="field">
+          <label for="shoeCategory">Clase / Tipo</label>
+          <select id="shoeCategory" required></select>
+        </div>
+
+        <div class="field">
+          <label for="shoePrice">Costo (MXN)</label>
+          <input id="shoePrice" type="number" min="1" step="1" required placeholder="3200" />
+        </div>
+
+        <div class="field">
+          <label>Stock por talla (pares disponibles)</label>
+          <div class="stock-grid" id="stockFields"></div>
+        </div>
+
+        <div class="field">
+          <label for="shoeImg1">Imagen 1 (URL)</label>
+          <input id="shoeImg1" type="url" placeholder="https://ejemplo.com/vista-1.jpg" />
+        </div>
+
+        <div class="field">
+          <label for="shoeImg2">Imagen 2 (URL)</label>
+          <input id="shoeImg2" type="url" placeholder="https://ejemplo.com/vista-2.jpg" />
+        </div>
+
+        <div class="field">
+          <label for="shoeImg3">Imagen 3 (URL)</label>
+          <input id="shoeImg3" type="url" placeholder="https://ejemplo.com/vista-3.jpg" />
+        </div>
+
+        <div class="field">
+          <label for="shoeNote">Resumen breve / Materiales</label>
+          <input id="shoeNote" type="text" placeholder="Piel gamuza · Suela ligera" />
+        </div>
+
+        <div class="field">
+          <label for="shoeDescription">Descripción detallada</label>
+          <textarea id="shoeDescription" rows="3" placeholder="Detalles de piel, horma, suela y ocasión de uso..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="shoeTone">Tono de respaldo (si no usas URL)</label>
+          <input id="shoeTone" type="color" value="#8C6239" style="height:42px;padding:0.2rem;" />
+        </div>
+
+        <label class="check-row">
+          <input id="shoeFeatured" type="checkbox" />
+          Mostrar en "Zapatos más destacados" del inicio
+        </label>
+
+        <button class="btn-primary" type="submit">Guardar zapato</button>
+      </form>
+
+      <form class="admin-panel" id="categoryForm">
+        <h2>Nueva clase de zapato</h2>
+        <p class="card-sub">
+          Añade una nueva clase para que aparezca en la barra superior, los filtros y el buscador.
+        </p>
+
+        <div class="field">
+          <label for="categoryLabel">Nombre de la clase</label>
+          <input id="categoryLabel" type="text" required placeholder="Ej. Botines" />
+        </div>
+
+        <div class="field">
+          <label for="categoryImageUrl">Miniatura de la clase (URL opcional)</label>
+          <input id="categoryImageUrl" type="url" placeholder="https://ejemplo.com/clase.jpg" />
+        </div>
+
+        <button class="btn-outline" type="submit">Agregar clase</button>
+
+        <div style="border-top:1px solid var(--line);padding-top:1rem;margin-top:0.5rem;">
+          <button class="danger-link" id="resetDbBtn" type="button">Restaurar datos originales</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-list-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Base de datos activa</span>
+          <h2>Modelos registrados</h2>
+        </div>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Clase</th>
+              <th>Costo</th>
+              <th>Stock por talla</th>
+              <th>Destacado</th>
+              <th>Imágenes</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="shoesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>zapateria martinez</strong> — Panel de catálogo</div>
+      <div><a href="coleccion.html">Ver catálogo público →</a></div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

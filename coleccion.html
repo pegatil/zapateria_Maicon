@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colección — zapateria martinez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">zapateria martinez</a>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="coleccion.html" class="active">Zapatos</a>
+        <a href="admin.html">Nuevo</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <button class="bag-btn" id="bagBtn" type="button">Bolsa (<span id="bagCount">0</span>)</button>
+    </div>
+    <div class="shoe-bar-wrap" aria-label="Opciones de zapatos y buscador">
+      <div class="shoe-bar" id="shoeBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <span class="eyebrow">Colección</span>
+      <h1>Catálogo de calzado</h1>
+      <p>
+        Pulsa cualquier zapato para ver sus 3 vistas, tallas disponibles, descripción y recomendaciones. Todo lo que agregues a tu bolsa queda guardado en memoria.
+      </p>
+    </section>
+
+    <section class="section-block">
+      <div class="toolbar">
+        <div class="filters" id="collectionFilters" role="tablist" aria-label="Categorías de calzado"></div>
+
+        <label class="size-select">
+          Talla:
+          <select id="sizeSelect" style="background:transparent;border:none;font-weight:500;">
+            <option value="25 cm">25 cm</option>
+            <option value="26 cm" selected>26 cm</option>
+            <option value="27 cm">27 cm</option>
+            <option value="28 cm">28 cm</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid" id="collectionGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>zapateria martinez</strong> — Catálogo de calidad</div>
+      <div><a href="contacto.html">Contacto y citas →</a></div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

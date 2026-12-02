@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto — zapateria martinez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">zapateria martinez</a>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="coleccion.html">Zapatos</a>
+        <a href="admin.html">admin</a>
+        <a href="contacto.html" class="active">Contacto</a>
+      </nav>
+      <button class="bag-btn" id="bagBtn" type="button">Bolsa (<span id="bagCount">0</span>)</button>
+    </div>
+    <div class="shoe-bar-wrap" aria-label="Opciones de zapatos y buscador">
+      <div class="shoe-bar" id="shoeBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <span class="eyebrow">Boutique y taller</span>
+      <h1>Conversemos</h1>
+      <p>
+        Visítanos para pruebas de horma, cuidado de piel o consultas sobre pedidos y tallas especiales.
+      </p>
+    </section>
+
+    <section class="contact-grid">
+      <div>
+        <div class="info-box">
+          <span>Dirección</span>
+          <p>ixtapan de la sal. México</p>
+        </div>
+        <div class="info-box">
+          <span>Horario de atención</span>
+          <p>Lunes a sábado · 11:00 a 19:30 hrs</p>
+        </div>
+        <div class="info-box">
+          <span>Correo directo</span>
+          <p data-contact-email>tucorreo@ejemplo.com</p>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="field">
+          <label for="name">Nombre</label>
+          <input id="name" type="text" autocomplete="name" required placeholder="Tu nombre completo" />
+        </div>
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input id="email" type="email" autocomplete="email" required placeholder="tu@correo.com" />
+        </div>
+        <div class="field">
+          <label for="message">Mensaje</label>
+          <textarea id="message" rows="4" required placeholder="Cuéntanos qué modelo o talla te interesa..."></textarea>
+        </div>
+        <button class="btn-primary" type="submit">Enviar mensaje</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>zapateria martinez</strong></div>
+      <div><a href="index.html">← Volver al inicio</a></div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
