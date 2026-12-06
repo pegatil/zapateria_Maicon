@@ -116,6 +116,26 @@ function showToast(message) {
 }
 
 /* ---------- Cabecera: botón de tema y menú móvil ---------- */
+/* ---------- Menú lateral izquierdo (tablet y teléfono) ---------- */
+function setNav(open) {
+  const nav = document.getElementById("mainNav");
+  if (!nav || nav.classList.contains("open") === open) return;
+  nav.classList.toggle("open", open);
+  document.getElementById("navBackdrop")?.classList.toggle("open", open);
+  const btn = document.querySelector(".menu-btn");
+  btn?.setAttribute("aria-expanded", String(open));
+  btn?.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  document.body.classList.toggle("no-scroll", open);
+  if (open) nav.querySelector("button, a")?.focus();
+  else btn?.focus();
+}
+
+// La barra de clases/buscador se esconde al bajar; solo queda fija la barra superior
+function setBarHeight() {
+  const bar = document.querySelector(".shoe-bar-wrap");
+  root.style.setProperty("--bar-h", (bar ? bar.offsetHeight : 0) + "px");
+}
+
 function initHeader() {
   const inner = document.querySelector(".nav-inner");
   const nav = inner?.querySelector("nav");
@@ -142,12 +162,26 @@ function initHeader() {
   menuBtn.setAttribute("aria-label", "Abrir menú");
   menuBtn.setAttribute("aria-controls", "mainNav");
   menuBtn.setAttribute("aria-expanded", "false");
-  menuBtn.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", String(open));
-  });
+  menuBtn.addEventListener("click", () => setNav(!nav.classList.contains("open")));
 
-  actions.append(themeBtn, document.getElementById("bagBtn"), menuBtn);
+  const head = document.createElement("div");
+  head.className = "nav-drawer-head";
+  head.innerHTML = `<span class="nav-drawer-title">Menú</span><button type="button" class="close-btn" aria-label="Cerrar menú">✕</button>`;
+  head.querySelector("button").addEventListener("click", () => setNav(false));
+  nav.prepend(head);
+
+  const backdrop = document.createElement("div");
+  backdrop.id = "navBackdrop";
+  backdrop.className = "nav-backdrop";
+  backdrop.addEventListener("click", () => setNav(false));
+  inner.closest("header").appendChild(backdrop);
+
+  window.matchMedia("(min-width:1025px)").addEventListener("change", (e) => e.matches && setNav(false));
+  window.addEventListener("resize", setBarHeight);
+  document.fonts?.ready.then(setBarHeight);
+
+  actions.append(themeBtn, document.getElementById("bagBtn"));
+  inner.prepend(menuBtn); // botón del menú a la izquierda
   inner.appendChild(actions);
   applyTheme(root.dataset.theme || "light");
 }
@@ -175,6 +209,7 @@ function renderShoeBar() {
     </div>
   `;
   initLiveSearch();
+  setBarHeight();
 }
 
 function initLiveSearch() {
@@ -277,15 +312,11 @@ document.addEventListener("keydown", (e) => {
     document.getElementById("searchResults")?.classList.remove("open");
     closeProductModal();
     closeDrawer();
-    const nav = document.getElementById("mainNav");
-    if (nav?.classList.contains("open")) {
-      nav.classList.remove("open");
-      document.querySelector(".menu-btn")?.setAttribute("aria-expanded", "false");
-    }
+    setNav(false);
     return;
   }
   if (e.key !== "Tab") return;
-  const layer = document.querySelector(".product-modal-backdrop.open .product-modal, .cart-drawer.open");
+  const layer = document.querySelector(".product-modal-backdrop.open .product-modal, .cart-drawer.open, #mainNav.open");
   if (!layer) return;
   const f = [...layer.querySelectorAll("button, a[href], select, input")].filter((x) => !x.disabled);
   if (!f.length) return;
